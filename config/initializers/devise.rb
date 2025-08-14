@@ -313,11 +313,12 @@ Devise.setup do |config|
   config.jwt do |jwt|
     jwt.secret = ENV["DEVISE_SECRET_KEY"]
     jwt.dispatch_requests = [
-      [ "POST", %r{^/login$} ]
+      [ "POST", %r{^/api/v1/users/sign_in$} ],
+      [ "POST", %r{^/api/v1/users$} ] # for registration
     ]
     jwt.revocation_requests = [
-      [ "DELETE", %r{^/logout$} ]
+      [ "DELETE", %r{^/api/v1/users/sign_out$} ]
     ]
-    jwt.expiration_time = 30.minutes.to_i
+    jwt.expiration_time = 1.day.to_i
   end
 end
