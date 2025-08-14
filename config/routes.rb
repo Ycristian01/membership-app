@@ -1,4 +1,12 @@
 Rails.application.routes.draw do
+  namespace :api do
+    namespace :v1 do
+      post "auth/sign_in", to: "sessions#create"
+      delete "auth/sign_out", to: "sessions#destroy"
+      post "auth/sign_up", to: "registrations#create"
+      patch "auth/profile", to: "registrations#update"
+    end
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
